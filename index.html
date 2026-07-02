@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacker 3D Binary</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Courier New", monospace;
+}
+
+body{
+  overflow:hidden;
+  background:black;
+}
+
+/* BACKGROUND IMAGE */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+  filter:brightness(0.25) contrast(1.3);
+}
+
+/* DARK OVERLAY GLOW */
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle, rgba(255,0,0,0.18), black 70%);
+  z-index:-2;
+}
+
+/* ===== 3D BINARY LAYER ===== */
+#binaryField{
+  position:fixed;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:-1;
+  perspective:800px;
+}
+
+.binary{
+  position:absolute;
+  color:rgba(255,0,0,0.9); /* LEBIH JELAS */
+  font-weight:bold;
+  text-shadow:0 0 10px red, 0 0 20px red;
+  animation: fall3D linear forwards;
+}
+
+/* GERAK KE BELAKANG + TURUN */
+@keyframes fall3D{
+  0%{
+    transform: translateY(-10vh) translateZ(200px) scale(1.5);
+    opacity:1;
+  }
+  100%{
+    transform: translateY(110vh) translateZ(-400px) scale(0.5);
+    opacity:0;
+  }
+}
+
+/* CONTENT */
+.container{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#ff0033;
+  position:relative;
+  z-index:2;
+}
+
+.title{
+  font-size:28px;
+  text-shadow:0 0 10px red,0 0 25px red;
+  animation:glitch .8s infinite;
+}
+
+#timer{
+  font-size:42px;
+  margin:20px 0;
+  text-shadow:0 0 15px red,0 0 40px red;
+}
+
+.hacker{
+  font-size:16px;
+  color:red;
+  text-shadow:0 0 10px red;
+  animation:flicker .1s infinite;
+}
+
+@keyframes glitch{
+  0%{transform:translate(0)}
+  25%{transform:translate(-2px,2px)}
+  50%{transform:translate(2px,-2px)}
+  75%{transform:translate(-1px,1px)}
+  100%{transform:translate(0)}
+}
+
+@keyframes flicker{
+  0%{opacity:1}
+  50%{opacity:.4}
+  100%{opacity:1}
+}
+
+/* BUTTON */
+.btn{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 24px;
+  border:1px solid red;
+  background:black;
+  color:red;
+  box-shadow:0 0 20px red;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<img class="bg" src="foto.jpg">
+<div class="overlay"></div>
+
+<!-- BINARY FIELD -->
+<div id="binaryField"></div>
+
+<audio id="music" loop>
+  <source src="MUSIK.mp3">
+</audio>
+
+<div class="container">
+  <div class="title">GOOD BYE NESASIN</div>
+  <div id="timer"></div>
+  <div class="hacker" id="hackerText"></div>
+</div>
+
+<button class="btn" onclick="document.getElementById('music').play()">
+▶ ACTIVATE SOUND
+</button>
+
+<script>
+// ================= COUNTDOWN =================
+const targetDate = new Date("February 22, 2027 00:00:00").getTime();
+
+setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  const s = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("timer").innerHTML =
+  `${d}D : ${h}H : ${m}M : ${s}S`;
+
+  if(diff<0){
+    document.getElementById("timer").innerHTML="ACCESS GRANTED";
+  }
+},1000);
+
+// ================= HACK TEXT =================
+const lines=[
+"TERIMA KASIH...",
+"GOOD BYE...",
+"SYSTEM LOG OUT...",
+"RETURN TO ROOT..."
+];
+
+let i=0;
+setInterval(()=>{
+  const el=document.getElementById("hackerText");
+  el.innerHTML+=lines[i]+"<br>";
+  i++;
+  if(i>=lines.length){el.innerHTML="";i=0;}
+},1200);
+
+// ================= BINARY 3D =================
+function spawnBinary(){
+  const field=document.getElementById("binaryField");
+  const el=document.createElement("div");
+  el.className="binary";
+
+  el.innerText=Math.random()>0.5?"1":"0";
+
+  el.style.left=Math.random()*100+"vw";
+  el.style.top="-50px";
+
+  el.style.fontSize=(Math.random()*18+12)+"px";
+
+  el.style.animationDuration=(Math.random()*3+2)+"s";
+
+  field.appendChild(el);
+
+  setTimeout(()=>el.remove(),5000);
+}
+
+setInterval(spawnBinary,40);
+</script>
+
+</body>
+</html>
